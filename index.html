@@ -1432,6 +1432,63 @@
       background-color: rgba(255, 255, 255, 0.12);
     }
 
+    /* Floating Contact Anchor */
+    .floating-contact {
+      position: fixed;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(1.25rem, env(safe-area-inset-bottom));
+      z-index: 85;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid rgba(244, 199, 218, 0.35);
+      border-radius: var(--radius-pill);
+      padding: 0.78rem 1.2rem;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(34, 42, 56, 0.22);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), background-color 180ms var(--ease-out), visibility 220ms var(--ease-out);
+    }
+
+    @media (min-width: 760px) {
+      .floating-contact {
+        right: clamp(1.25rem, 3vw, 2rem);
+      }
+    }
+
+    .floating-contact.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .floating-contact:hover {
+      background-color: var(--brand-rose-deep);
+      transform: translateY(-2px);
+    }
+
+    body.drawer-open .floating-contact,
+    body.mobile-nav-open .floating-contact {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    @media (max-width: 759px) {
+      body.has-floating-contact:not(.drawer-open) .toast-region {
+        bottom: max(4.75rem, calc(env(safe-area-inset-bottom) + 3.75rem));
+      }
+    }
+
     /* Scroll Reveal (Progressive Enhancement: always visible if JS disabled or reduced motion) */
     .js-ready [data-reveal] {
       opacity: 0;
@@ -1955,6 +2012,15 @@
       </div>
     </div>
   </div>
+
+  <!-- Floating Contact Anchor -->
+  <a href="#visitanos" class="floating-contact" id="floating-contact" aria-hidden="true" tabindex="-1">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+      <circle cx="12" cy="10" r="3"/>
+    </svg>
+    <span>Ir a contacto</span>
+  </a>
 
   <!-- Live Toast Region -->
   <div class="toast-region" aria-live="polite" aria-atomic="true">
@@ -2790,6 +2856,7 @@
         const closeBtn = document.getElementById("close-mobile-nav");
         if (!nav || !toggle) return;
         lastFocusedBeforeOverlay = toggle;
+        document.body.classList.add("mobile-nav-open");
         toggle.setAttribute("aria-expanded", "true");
         nav.hidden = false;
         requestAnimationFrame(() => nav.classList.add("is-open"));
@@ -2801,6 +2868,7 @@
         const toggle = document.getElementById("open-mobile-nav");
         if (!nav || nav.hidden) return;
         nav.classList.remove("is-open");
+        document.body.classList.remove("mobile-nav-open");
         if (toggle) toggle.setAttribute("aria-expanded", "false");
         setTimeout(() => {
           nav.hidden = true;
@@ -2894,14 +2962,42 @@
         const header = document.getElementById("site-header");
         const cloudBack = document.getElementById("cloud-back");
         const cloudFront = document.getElementById("cloud-front");
+        const floatingContact = document.getElementById("floating-contact");
+        const visitSection = document.getElementById("visitanos");
+        const footerEl = document.querySelector(".site-footer");
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const visibleContactTargets = new Set();
         let ticking = false;
+
+        function updateFloatingContact(y) {
+          if (!floatingContact) return;
+          const contactVisible = visibleContactTargets.size > 0;
+          const shouldShow = y > 260 && !contactVisible;
+          floatingContact.classList.toggle("is-visible", shouldShow);
+          floatingContact.setAttribute("aria-hidden", shouldShow ? "false" : "true");
+          floatingContact.tabIndex = shouldShow ? 0 : -1;
+          document.body.classList.toggle("has-floating-contact", shouldShow);
+        }
+
+        if ("IntersectionObserver" in window && (visitSection || footerEl)) {
+          const contactObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) visibleContactTargets.add(entry.target);
+              else visibleContactTargets.delete(entry.target);
+            });
+            updateFloatingContact(window.scrollY || window.pageYOffset);
+          }, { threshold: 0.05 });
+
+          if (visitSection) contactObserver.observe(visitSection);
+          if (footerEl) contactObserver.observe(footerEl);
+        }
 
         function onScrollFrame() {
           const y = window.scrollY || window.pageYOffset;
           if (header) {
             header.classList.toggle("is-scrolled", y > 24);
           }
+          updateFloatingContact(y);
           if (!reducedMotion && y < 700) {
             if (cloudBack) cloudBack.style.transform = `translate3d(0, ${(y * 0.08).toFixed(1)}px, 0)`;
             if (cloudFront) cloudFront.style.transform = `translate3d(0, ${(y * 0.035).toFixed(1)}px, 0)`;
