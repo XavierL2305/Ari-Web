@@ -1,0 +1,2967 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ari's Jara Shop | Juguetes, ropa, accesorios y más variedades en San Cristóbal</title>
+  <meta name="description" content="Ari's Jara Shop en Barrio Obrero, San Cristóbal, entre carreras 21 y 22 frente a Plaza los Mangos. Juguetes, ropa, accesorios y más variedades todos los días de 10:00 a.m. a 11:00 p.m.">
+  <meta name="theme-color" content="#F4C7DA">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #FAF8FC;
+      --ink: #222A38;
+      --ink-muted: #4F5A6E;
+      --brand-rose: #D977A8;
+      --brand-rose-deep: #A8336F;
+      --brand-rose-dark: #872357;
+
+      --pastel-pink: #F4C7DA;
+      --pastel-lilac: #DFC8EB;
+      --pastel-sky: #B9E0F2;
+      --pastel-mint: #8FD5D5;
+      --pastel-butter: #F4ECC1;
+
+      --wash-pink: #FDF0F6;
+      --wash-lilac: #F5EFFA;
+      --wash-sky: #EEF7FC;
+      --wash-mint: #EBF8F8;
+      --wash-butter: #FCF9E8;
+
+      --footer-bg: #222A38;
+      --border-subtle: rgba(34, 42, 56, 0.11);
+      --border-strong: rgba(34, 42, 56, 0.22);
+
+      --font-display: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+      /* Strict 3-size body scale below hero (hero h1 and navbar wordmark exempt) */
+      --text-heading: clamp(1.75rem, 3vw, 2.35rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1160px;
+      --gutter: clamp(1.125rem, 3vw, 2.25rem);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    @media (pointer: fine) {
+      html {
+        overscroll-behavior: none;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--bg);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: rgba(168, 51, 111, 0.14);
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button, a, summary {
+      touch-action: manipulation;
+    }
+
+    h1, h2, h3, p, ul, ol, dl, dd {
+      margin-top: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    h2 {
+      font-size: var(--text-heading);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    h3 {
+      font-size: var(--text-body);
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 0.35rem;
+    }
+
+    p {
+      max-width: 65ch;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Accessible Focus */
+    :focus-visible {
+      outline: 3px solid var(--brand-rose-deep);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -120px;
+      left: 1rem;
+      z-index: 200;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: max(var(--gutter), env(safe-area-inset-left));
+    }
+
+    section[id] {
+      scroll-margin-top: 5rem;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      padding-block: 0.85rem;
+      padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+      background-color: rgba(255, 255, 255, 0);
+      border-bottom: 1px solid transparent;
+      transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--border-subtle);
+      box-shadow: 0 8px 28px rgba(34, 42, 56, 0.06);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      grid-template-columns: repeat(5, 4px);
+      height: 16px;
+      border-radius: 5px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(34, 42, 56, 0.12);
+    }
+
+    .brand-mark span:nth-child(1) { background-color: var(--pastel-pink); }
+    .brand-mark span:nth-child(2) { background-color: var(--pastel-lilac); }
+    .brand-mark span:nth-child(3) { background-color: var(--pastel-sky); }
+    .brand-mark span:nth-child(4) { background-color: var(--pastel-mint); }
+    .brand-mark span:nth-child(5) { background-color: var(--pastel-butter); }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-desktop a {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--ink);
+      white-space: nowrap;
+      padding-block: 0.35rem;
+      position: relative;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .nav-desktop a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--brand-rose-deep);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .nav-desktop a:hover {
+      color: var(--brand-rose-deep);
+    }
+
+    .nav-desktop a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .btn-wishlist-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 0.5rem 0.95rem;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-wishlist-nav:hover {
+      background-color: var(--wash-pink);
+      border-color: var(--brand-rose-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-wishlist-nav .wishlist-count {
+      color: var(--brand-rose-deep);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background-color: #FFFFFF;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .btn-menu-toggle:hover {
+      background-color: var(--wash-sky);
+    }
+
+    @media (min-width: 860px) {
+      .nav-desktop {
+        display: flex;
+      }
+      .btn-menu-toggle {
+        display: none;
+      }
+    }
+
+    /* Mobile nav sheet */
+    .mobile-nav {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background-color: rgba(34, 42, 56, 0.42);
+      display: flex;
+      justify-content: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out);
+    }
+
+    .mobile-nav.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-nav-panel {
+      width: min(320px, 86vw);
+      height: 100%;
+      background-color: #FFFFFF;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      overscroll-behavior: contain;
+      transform: translateX(100%);
+      transition: transform 240ms var(--ease-out);
+    }
+
+    .mobile-nav.is-open .mobile-nav-panel {
+      transform: translateX(0);
+    }
+
+    .mobile-nav-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mobile-nav-panel a {
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 600;
+      padding: 0.85rem 0.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--ink);
+    }
+
+    .mobile-nav-panel a:hover {
+      color: var(--brand-rose-deep);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background-color: var(--brand-rose-deep);
+      color: #FFFFFF;
+      border: 2px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 0.9rem 1.75rem;
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+      box-shadow: 0 10px 24px rgba(168, 51, 111, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-rose-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(135, 35, 87, 0.28);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background-color: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 0.72rem 1.25rem;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--wash-pink);
+      border-color: var(--brand-rose-deep);
+      color: var(--brand-rose-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .btn-close:hover {
+      background-color: var(--wash-pink);
+    }
+
+    /* Hero Section - Full Bleed Awning & Clouds (No 50/50 split) */
+    .hero {
+      position: relative;
+      padding-top: clamp(5.5rem, 11vh, 7.25rem);
+      padding-bottom: clamp(5.5rem, 11vw, 8.5rem);
+      overflow: hidden;
+      background-color: #FFFFFF;
+    }
+
+    .hero-awning {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: linear-gradient(
+        90deg,
+        rgba(244, 199, 218, 0.56) 0%,
+        rgba(244, 199, 218, 0.56) 20%,
+        rgba(223, 200, 235, 0.52) 20%,
+        rgba(223, 200, 235, 0.52) 40%,
+        rgba(185, 224, 242, 0.56) 40%,
+        rgba(185, 224, 242, 0.56) 60%,
+        rgba(143, 213, 213, 0.48) 60%,
+        rgba(143, 213, 213, 0.48) 80%,
+        rgba(244, 236, 193, 0.60) 80%,
+        rgba(244, 236, 193, 0.60) 100%
+      );
+    }
+
+    .hero-awning::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.52) 48%,
+        rgba(255, 255, 255, 0.94) 88%,
+        #FFFFFF 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.65rem, 6.2vw, 5.1rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      max-width: 17ch;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-copy {
+      font-size: var(--text-body);
+      color: var(--ink);
+      max-width: 54ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      margin-bottom: clamp(1.75rem, 4vh, 2.75rem);
+    }
+
+    .hero-stage {
+      width: min(100%, 960px);
+      aspect-ratio: 16 / 7;
+      min-height: 150px;
+      max-height: 360px;
+      border-radius: var(--radius-lg);
+      background-color: #FAF8FC;
+      border: 1px solid rgba(34, 42, 56, 0.10);
+      box-shadow: 0 24px 60px rgba(34, 42, 56, 0.10);
+      overflow: hidden;
+      position: relative;
+    }
+
+    @media (max-width: 640px) {
+      .hero-stage {
+        aspect-ratio: 16 / 7;
+        min-height: 0;
+      }
+    }
+
+    /* Hero kinetic entrance (visible at rest; only animates subtly when js-ready added before paint or via keyframes from visible partial state) */
+    @keyframes heroLift {
+      from {
+        opacity: 0.01;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-animate {
+      animation: heroLift 520ms var(--ease-out) both;
+    }
+
+    .hero-animate-delay-1 {
+      animation: heroLift 540ms var(--ease-out) 80ms both;
+    }
+
+    .hero-animate-delay-2 {
+      animation: heroLift 560ms var(--ease-out) 150ms both;
+    }
+
+    .hero-clouds {
+      position: absolute;
+      left: -2%;
+      right: -2%;
+      bottom: -2px;
+      z-index: 1;
+      pointer-events: none;
+      height: clamp(68px, 11vw, 132px);
+    }
+
+    .hero-cloud-back,
+    .hero-cloud-front {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+
+    /* Media wrapper for if(image exists) else SVG */
+    .media-slot {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .media-slot svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .media-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 240ms var(--ease-out);
+    }
+
+    .media-img.is-loaded {
+      opacity: 1;
+    }
+
+    /* General Sections */
+    .section {
+      padding-block: clamp(3.5rem, 7vw, 5.5rem);
+    }
+
+    .section-head {
+      max-width: 64ch;
+      margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+    }
+
+    /* Interactive Category Explorer */
+    .category-tabs {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      margin-bottom: 1.75rem;
+      max-width: 100%;
+      width: min(100%, 660px);
+    }
+
+    .tab-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 4);
+      background-color: var(--ink);
+      border-radius: var(--radius-pill);
+      transition: transform 240ms var(--ease-out);
+      z-index: 0;
+    }
+
+    .category-tab {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 0.68rem 0.75rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 200ms var(--ease-out);
+    }
+
+    .category-tab[aria-selected="true"] {
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 560px) {
+      .category-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-radius: var(--radius-md);
+        width: 100%;
+      }
+      .tab-indicator {
+        display: none;
+      }
+      .category-tab[aria-selected="true"] {
+        background-color: var(--ink);
+      }
+    }
+
+    .category-stage {
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      background-color: var(--wash-mint);
+      transition: background-color 240ms var(--ease-out);
+    }
+
+    @media (min-width: 860px) {
+      .category-stage {
+        grid-template-columns: 1.05fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .category-stage[data-theme="juguetes"] { background-color: var(--wash-mint); }
+    .category-stage[data-theme="ropa"] { background-color: var(--wash-pink); }
+    .category-stage[data-theme="accesorios"] { background-color: var(--wash-lilac); }
+    .category-stage[data-theme="variedades"] { background-color: var(--wash-butter); }
+
+    .category-visual {
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-md);
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(34, 42, 56, 0.08);
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .category-summary {
+      margin-bottom: 1.15rem;
+    }
+
+    .category-items {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .category-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1.05rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 520px) {
+      .category-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+    }
+
+    .category-item-info {
+      min-width: 0;
+    }
+
+    .category-item-desc {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin-bottom: 0;
+    }
+
+    /* Wishlist Toggle Button */
+    .btn-list-toggle {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background-color: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 0.52rem 0.95rem;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-list-toggle:hover {
+      border-color: var(--brand-rose-deep);
+      color: var(--brand-rose-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-list-toggle[aria-pressed="true"] {
+      background-color: var(--brand-rose-deep);
+      border-color: var(--brand-rose-deep);
+      color: #FFFFFF;
+    }
+
+    @keyframes popPick {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .btn-list-toggle.is-popping {
+      animation: popPick 240ms var(--ease-out);
+    }
+
+    /* Editorial Featured Showcase (Asymmetric grid, no nested card cages) */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    @media (min-width: 760px) {
+      .featured-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+      .featured-item:nth-child(1) { grid-column: span 7; }
+      .featured-item:nth-child(2) { grid-column: span 5; }
+      .featured-item:nth-child(3) { grid-column: span 4; }
+      .featured-item:nth-child(4) { grid-column: span 4; }
+      .featured-item:nth-child(5) { grid-column: span 4; }
+      .featured-item:nth-child(6) { grid-column: span 12; }
+    }
+
+    .featured-item {
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-lg);
+      padding: clamp(1.1rem, 2.2vw, 1.5rem);
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+    }
+
+    .featured-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(34, 42, 56, 0.08);
+    }
+
+    .featured-item[data-wash="mint"] { background-color: var(--wash-mint); }
+    .featured-item[data-wash="pink"] { background-color: var(--wash-pink); }
+    .featured-item[data-wash="lilac"] { background-color: var(--wash-lilac); }
+    .featured-item[data-wash="butter"] { background-color: var(--wash-butter); }
+    .featured-item[data-wash="sky"] { background-color: var(--wash-sky); }
+
+    @media (min-width: 760px) {
+      .featured-item:nth-child(6) {
+        flex-direction: row;
+        align-items: center;
+        gap: 2rem;
+      }
+      .featured-item:nth-child(6) .featured-media {
+        width: 44%;
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+    }
+
+    .featured-media {
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-md);
+      background-color: rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .featured-item:nth-child(2) .featured-media {
+      aspect-ratio: 4 / 3;
+    }
+
+    .featured-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .featured-note {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+
+    .featured-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.15rem;
+    }
+
+    .link-inline {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--brand-rose-deep);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .link-inline:hover {
+      color: var(--brand-rose-dark);
+    }
+
+    /* Cloud Band Section (#nosotros) */
+    .cloud-band {
+      position: relative;
+      background-color: var(--wash-sky);
+      padding-block: clamp(4.5rem, 8vw, 6.5rem);
+      margin-block: 1rem;
+    }
+
+    .cloud-divider-top,
+    .cloud-divider-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: clamp(32px, 5vw, 56px);
+      pointer-events: none;
+    }
+
+    .cloud-divider-top {
+      top: -1px;
+    }
+
+    .cloud-divider-bottom {
+      bottom: -1px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 760px) {
+      .pillars-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2.5rem;
+      }
+    }
+
+    .pillar {
+      border-top: 2px solid var(--brand-rose);
+      padding-top: 1.25rem;
+    }
+
+    .pillar p {
+      font-size: var(--text-body);
+      margin-bottom: 0;
+    }
+
+    /* FAQ Section (#preguntas) - Smooth Accordion */
+    .faq-list {
+      max-width: 72ch;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .faq-heading {
+      margin: 0;
+      font-size: var(--text-body);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding-block: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .faq-trigger:hover {
+      color: var(--brand-rose-deep);
+    }
+
+    .faq-chevron {
+      flex-shrink: 0;
+      transition: transform 260ms var(--ease-out);
+    }
+
+    .faq-trigger[aria-expanded="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 280ms var(--ease-out), opacity 220ms var(--ease-out);
+    }
+
+    .faq-item[data-open="true"] .faq-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+
+    .faq-answer {
+      padding-bottom: 1.25rem;
+      color: var(--ink-muted);
+      font-size: var(--text-body);
+      transform: translateY(-6px);
+      transition: transform 280ms var(--ease-out);
+    }
+
+    .faq-item[data-open="true"] .faq-answer {
+      transform: translateY(0);
+    }
+
+    /* Payment Methods Section (#pagos) */
+    .payments-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 540px) {
+      .payments-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 860px) {
+      .payments-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .payment-item {
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.4rem;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+    }
+
+    .payment-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(34, 42, 56, 0.06);
+    }
+
+    .payment-item[data-wash="pink"] { background-color: var(--wash-pink); }
+    .payment-item[data-wash="butter"] { background-color: var(--wash-butter); }
+    .payment-item[data-wash="lilac"] { background-color: var(--wash-lilac); }
+    .payment-item[data-wash="mint"] { background-color: var(--wash-mint); }
+    .payment-item[data-wash="sky"] { background-color: var(--wash-sky); }
+
+    .payment-head {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .payment-icon {
+      flex-shrink: 0;
+      color: var(--brand-rose-deep);
+    }
+
+    .payment-head h3 {
+      margin: 0;
+      font-size: var(--text-body);
+    }
+
+    .payment-detail {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Visit & Contact Section (#visitanos) */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2rem, 5vw, 3.5rem);
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .visit-grid {
+        grid-template-columns: 1fr 1.05fr;
+      }
+    }
+
+    .store-facts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin-bottom: 1.75rem;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.25rem;
+    }
+
+    .store-fact-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 0.75rem;
+      align-items: baseline;
+    }
+
+    @media (max-width: 500px) {
+      .store-fact-row {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+      }
+    }
+
+    .store-fact-row dt {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .store-fact-row dd {
+      margin: 0;
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .visit-cta-primary {
+      margin-bottom: 1rem;
+    }
+
+    .visit-cta-secondary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .map-frame {
+      border-radius: var(--radius-lg);
+      background-color: var(--wash-butter);
+      border: 1px solid var(--border-subtle);
+      padding: 1rem;
+      overflow: hidden;
+    }
+
+    .map-caption {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin-top: 0.75rem;
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--footer-bg);
+      color: #FFFFFF;
+      position: relative;
+      padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+    }
+
+    .footer-rainbow {
+      height: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .footer-rainbow span:nth-child(1) { background-color: var(--pastel-pink); }
+    .footer-rainbow span:nth-child(2) { background-color: var(--pastel-lilac); }
+    .footer-rainbow span:nth-child(3) { background-color: var(--pastel-sky); }
+    .footer-rainbow span:nth-child(4) { background-color: var(--pastel-mint); }
+    .footer-rainbow span:nth-child(5) { background-color: var(--pastel-butter); }
+
+    .footer-inner {
+      padding-top: 3rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 760px) {
+      .footer-inner {
+        grid-template-columns: 1.3fr 1fr 1fr;
+      }
+    }
+
+    .site-footer .brand {
+      color: #FFFFFF;
+      margin-bottom: 0.75rem;
+    }
+
+    .site-footer .footer-heading {
+      color: #FFFFFF;
+      margin-bottom: 0.75rem;
+    }
+
+    .site-footer p,
+    .site-footer a {
+      color: rgba(255, 255, 255, 0.84);
+      font-size: var(--text-sm);
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .footer-links a:hover {
+      color: var(--pastel-pink);
+    }
+
+    .footer-bottom {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: var(--text-sm);
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Slide-over Wishlist Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background-color: rgba(34, 42, 56, 0.45);
+      display: flex;
+      justify-content: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out);
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      width: min(440px, 100vw);
+      height: 100%;
+      background-color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      overscroll-behavior: contain;
+      transform: translateX(100%);
+      transition: transform 240ms var(--ease-out);
+      box-shadow: -16px 0 40px rgba(34, 42, 56, 0.14);
+    }
+
+    .drawer-backdrop.is-open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .drawer-head h2 {
+      font-size: 1.35rem;
+      margin: 0;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem 1.5rem;
+      overscroll-behavior: contain;
+    }
+
+    .drawer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block: 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-item-title {
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.15rem;
+    }
+
+    .drawer-item-cat {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .btn-remove {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.4rem 0.65rem;
+      border-radius: var(--radius-pill);
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .btn-remove:hover {
+      background-color: var(--wash-pink);
+      color: var(--brand-rose-deep);
+    }
+
+    .drawer-empty {
+      padding: 2rem 0;
+      text-align: center;
+    }
+
+    .drawer-foot {
+      padding: 1.25rem 1.5rem max(1.25rem, env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .drawer-foot .btn-primary {
+      width: 100%;
+    }
+
+    .drawer-foot-row {
+      display: flex;
+      gap: 0.65rem;
+    }
+
+    .drawer-foot-row .btn-secondary {
+      flex: 1;
+    }
+
+    /* Live Toast */
+    .toast-region {
+      position: fixed;
+      left: 50%;
+      bottom: max(1.25rem, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 160;
+      pointer-events: none;
+      width: min(92vw, 440px);
+      transition: bottom 200ms var(--ease-out);
+    }
+
+    @media (min-width: 760px) {
+      .toast-region {
+        left: clamp(1rem, 3vw, 2rem);
+        transform: none;
+      }
+    }
+
+    @media (max-width: 759px) {
+      body.drawer-open .toast-region {
+        bottom: 9.25rem;
+      }
+    }
+
+    .toast {
+      background-color: var(--ink);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.1rem;
+      font-size: var(--text-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      box-shadow: 0 14px 36px rgba(34, 42, 56, 0.24);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-undo {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: transparent;
+      color: var(--pastel-pink);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toast-undo:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Scroll Reveal (Progressive Enhancement: always visible if JS disabled or reduced motion) */
+    .js-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+    }
+
+    .js-ready [data-reveal].is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .hero-animate,
+      .hero-animate-delay-1,
+      .hero-animate-delay-2,
+      .btn-list-toggle.is-popping {
+        animation: none !important;
+      }
+      .js-ready [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" translate="no">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+        <span>Ari's&nbsp;Jara&nbsp;Shop</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <a href="#categorias">Categorías</a>
+        <a href="#destacados">Destacados</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#pagos">Pagos</a>
+        <a href="#visitanos">Visítanos</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-wishlist-nav" id="open-drawer-btn" aria-haspopup="dialog" aria-controls="wishlist-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+          <span>Mi lista</span>
+          <span class="wishlist-count" id="header-wishlist-count">0</span>
+        </button>
+        <button type="button" class="btn-menu-toggle" id="open-mobile-nav" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menú móvil" hidden>
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-head">
+        <span class="brand" translate="no">Ari's&nbsp;Jara&nbsp;Shop</span>
+        <button type="button" class="btn-close" id="close-mobile-nav" aria-label="Cerrar menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <a href="#categorias" class="mobile-nav-link">Categorías</a>
+      <a href="#destacados" class="mobile-nav-link">Destacados</a>
+      <a href="#nosotros" class="mobile-nav-link">Nosotros</a>
+      <a href="#preguntas" class="mobile-nav-link">Preguntas frecuentes</a>
+      <a href="#pagos" class="mobile-nav-link">Métodos de pago</a>
+      <a href="#visitanos" class="mobile-nav-link">Visítanos</a>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="hero-awning" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <h1 class="hero-title hero-animate">Juguetes, ropa, accesorios y más en un solo lugar</h1>
+        <p class="hero-copy hero-animate-delay-1">Tu tienda de variedades en Barrio Obrero, San Cristóbal, frente a Plaza los Mangos. Abiertos todos los días de 10:00 a.m. a 11:00 p.m.</p>
+        <div class="hero-actions hero-animate-delay-1">
+          <a href="#categorias" class="btn-primary">Explorar categorías</a>
+        </div>
+        <div class="hero-stage hero-animate-delay-2">
+          <div class="media-slot" id="hero-media"></div>
+        </div>
+      </div>
+
+      <div class="hero-clouds" aria-hidden="true">
+        <svg class="hero-cloud-back" id="cloud-back" viewBox="0 0 1440 140" preserveAspectRatio="none">
+          <path fill="#F4EFF8" d="M0,140 L0,78 C65,36 148,42 198,84 C248,38 345,28 410,74 C468,30 575,26 640,76 C705,28 808,32 872,78 C942,32 1040,38 1105,82 C1172,34 1268,30 1335,76 C1380,48 1418,52 1440,68 L1440,140 Z"/>
+        </svg>
+        <svg class="hero-cloud-front" id="cloud-front" viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path fill="#FFFFFF" d="M0,120 L0,76 C58,42 132,48 176,84 C232,36 320,38 378,78 C436,34 532,38 588,82 C652,32 752,32 812,80 C878,34 976,40 1038,84 C1106,36 1210,36 1272,82 C1328,44 1396,46 1440,74 L1440,120 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Category Explorer -->
+    <section class="section" id="categorias">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Explora cada departamento</h2>
+          <p>Elige una sección del local para ver ideas disponibles y guardar tus favoritas antes de visitarnos o escribirnos por WhatsApp.</p>
+        </div>
+
+        <div class="category-tabs" role="tablist" aria-label="Departamentos de Ari's Jara Shop">
+          <div class="tab-indicator" id="tab-indicator" aria-hidden="true"></div>
+          <button type="button" class="category-tab" role="tab" id="tab-juguetes" aria-selected="true" aria-controls="panel-categoria" data-cat="juguetes">Juguetes</button>
+          <button type="button" class="category-tab" role="tab" id="tab-ropa" aria-selected="false" aria-controls="panel-categoria" data-cat="ropa" tabindex="-1">Ropa</button>
+          <button type="button" class="category-tab" role="tab" id="tab-accesorios" aria-selected="false" aria-controls="panel-categoria" data-cat="accesorios" tabindex="-1">Accesorios</button>
+          <button type="button" class="category-tab" role="tab" id="tab-variedades" aria-selected="false" aria-controls="panel-categoria" data-cat="variedades" tabindex="-1">Más variedades</button>
+        </div>
+
+        <div class="category-stage" id="panel-categoria" role="tabpanel" aria-labelledby="tab-juguetes" data-theme="juguetes" data-reveal>
+          <div>
+            <div class="category-visual">
+              <div class="media-slot" id="category-media"></div>
+            </div>
+            <h3 id="category-heading">Juguetes para imaginar y compartir</h3>
+            <p class="category-summary" id="category-desc">Opciones didácticas, peluches suaves, muñecos y juegos para sorprender en cumpleaños o tardes en familia.</p>
+            <a href="#" class="link-inline" id="category-wa-link" target="_blank" rel="noopener noreferrer">Consultar este departamento por WhatsApp</a>
+          </div>
+          <div>
+            <ul class="category-items" id="category-items-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Editorial Showcase -->
+    <section class="section" id="destacados">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Ideas listas para regalar o estrenar</h2>
+          <p>Una selección variada de lo que encuentras cada día en nuestros estantes. Guarda lo que te guste para consultarlo rápido.</p>
+        </div>
+        <div class="featured-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- Value Pillars Band -->
+    <section class="cloud-band" id="nosotros">
+      <svg class="cloud-divider-top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#FFFFFF" d="M0,0 L1440,0 L1440,22 C1370,52 1275,48 1210,18 C1140,54 1030,52 960,18 C890,54 780,50 715,16 C645,52 535,52 465,18 C395,54 285,50 215,18 C145,52 60,48 0,20 Z"/>
+      </svg>
+
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Pensada para resolver tus compras sin dar vueltas</h2>
+          <p>En <span translate="no">Ari's&nbsp;Jara&nbsp;Shop</span> reunimos detalle, estilo y utilidad en Barrio Obrero para que salgas con todo resuelto en una sola visita.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar" data-reveal>
+            <h3>Cuatro departamentos bajo un mismo techo</h3>
+            <p>Consigue el juguete para un cumpleaños, una prenda nueva, accesorios y detalles variados sin recorrer media ciudad.</p>
+          </div>
+          <div class="pillar" data-reveal>
+            <h3>Horario extendido hasta las 11:00 p.m.</h3>
+            <p>Te esperamos todos los días desde las 10:00 a.m. para que compres con tranquilidad después del trabajo o en la noche.</p>
+          </div>
+          <div class="pillar" data-reveal>
+            <h3>Consulta disponibilidad por WhatsApp antes de salir</h3>
+            <p>Arma tu lista aquí mismo y envíanosla al 0422-750-4362 para confirmarte modelos y disponibilidad al instante.</p>
+          </div>
+        </div>
+      </div>
+
+      <svg class="cloud-divider-bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#FFFFFF" d="M0,60 L1440,60 L1440,36 C1370,6 1275,10 1210,40 C1140,4 1030,6 960,40 C890,4 780,8 715,42 C645,6 535,6 465,40 C395,4 285,8 215,40 C145,6 60,10 0,38 Z"/>
+      </svg>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="preguntas">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Preguntas frecuentes antes de visitarnos</h2>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <div class="faq-item" data-open="false">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1" id="faq-trigger-1">
+                <span>¿Dónde están ubicados exactamente en San Cristóbal?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-trigger-1" aria-hidden="true">
+              <div class="faq-panel-inner">
+                <div class="faq-answer">
+                  Nos encuentras en San Cristóbal, Barrio Obrero, entre carreras 21 y 22, tomando como punto de referencia Plaza los Mangos.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-trigger-2">
+                <span>¿Cuál es su horario de atención?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-trigger-2" aria-hidden="true">
+              <div class="faq-panel-inner">
+                <div class="faq-answer">
+                  Abrimos todos los días en horario corrido de 10:00 a.m. a 11:00 p.m. (10:00 a 23:00).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-trigger-3">
+                <span>¿Cómo puedo consultar por un artículo antes de ir?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-trigger-3" aria-hidden="true">
+              <div class="faq-panel-inner">
+                <div class="faq-answer">
+                  Pulsa “Guardar en mi lista” en los artículos que te interesen, abre “Mi lista” en la barra superior y envíala directo a nuestro WhatsApp 0422-750-4362.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-trigger-4">
+                <span>¿Qué variedades encuentran en la tienda?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-trigger-4" aria-hidden="true">
+              <div class="faq-panel-inner">
+                <div class="faq-answer">
+                  Contamos con juguetes, ropa, accesorios y más variedades para regalos, uso diario y detalles especiales.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-5" id="faq-trigger-5">
+                <span>¿Qué métodos de pago aceptan?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-trigger-5" aria-hidden="true">
+              <div class="faq-panel-inner">
+                <div class="faq-answer">
+                  Aceptamos bolívares (Pago Móvil y transferencia bancaria), Binance (USDT y USDC), Zelle (USD), Nequi (COP), Bancolombia (COP) y efectivo en pesos colombianos (COP) y dólares estadounidenses ($).
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payment Methods -->
+    <section class="section" id="pagos">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Paga cómodo en la moneda que prefieras</h2>
+          <p>Aceptamos pagos digitales en bolívares, dólares, pesos colombianos y Binance, además de efectivo en tienda.</p>
+        </div>
+
+        <div class="payments-grid">
+          <div class="payment-item" data-wash="pink" data-reveal>
+            <div class="payment-head">
+              <svg class="payment-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+                <line x1="10" y1="18" x2="14" y2="18"/>
+              </svg>
+              <h3>Bolívares (Bs)</h3>
+            </div>
+            <p class="payment-detail">Pago Móvil y transferencia bancaria inmediata.</p>
+          </div>
+
+          <div class="payment-item" data-wash="butter" data-reveal>
+            <div class="payment-head">
+              <svg class="payment-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 20 12 12 22 4 12 12 2"/>
+                <circle cx="12" cy="12" r="2.5"/>
+              </svg>
+              <h3>Binance</h3>
+            </div>
+            <p class="payment-detail">Pagos rápidos en USDT y USDC.</p>
+          </div>
+
+          <div class="payment-item" data-wash="lilac" data-reveal>
+            <div class="payment-head">
+              <svg class="payment-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M14.5 9.5c-.6-.7-1.5-1-2.5-1-1.5 0-2.5.8-2.5 1.8 0 1.2 1.2 1.6 2.7 1.9 1.6.3 2.8.8 2.8 2 0 1.2-1.2 2-2.9 2-1.2 0-2.2-.4-2.9-1.1"/>
+                <line x1="12" y1="6.5" x2="12" y2="17.5"/>
+              </svg>
+              <h3>Zelle (USD)</h3>
+            </div>
+            <p class="payment-detail">Transferencia directa en dólares estadounidenses.</p>
+          </div>
+
+          <div class="payment-item" data-wash="mint" data-reveal>
+            <div class="payment-head">
+              <svg class="payment-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 17V7l8 10V7"/>
+                <line x1="16" y1="7" x2="20" y2="7"/>
+                <line x1="16" y1="12" x2="20" y2="12"/>
+                <line x1="16" y1="17" x2="20" y2="17"/>
+              </svg>
+              <h3>Nequi (COP)</h3>
+            </div>
+            <p class="payment-detail">Pagos al instante en pesos colombianos.</p>
+          </div>
+
+          <div class="payment-item" data-wash="sky" data-reveal>
+            <div class="payment-head">
+              <svg class="payment-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10h18"/>
+                <path d="M5 10v8"/>
+                <path d="M10 10v8"/>
+                <path d="M14 10v8"/>
+                <path d="M19 10v8"/>
+                <path d="M2 18h20"/>
+                <polygon points="12 3 2 8 22 8"/>
+              </svg>
+              <h3>Bancolombia (COP)</h3>
+            </div>
+            <p class="payment-detail">Transferencia bancaria en pesos colombianos.</p>
+          </div>
+
+          <div class="payment-item" data-wash="butter" data-reveal>
+            <div class="payment-head">
+              <svg class="payment-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="6" width="20" height="12" rx="2"/>
+                <circle cx="12" cy="12" r="2.5"/>
+                <line x1="6" y1="12" x2="6.01" y2="12"/>
+                <line x1="18" y1="12" x2="18.01" y2="12"/>
+              </svg>
+              <h3>Efectivo en tienda</h3>
+            </div>
+            <p class="payment-detail">Pesos colombianos (COP) y dólares estadounidenses ($).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit & Contact CTA -->
+    <section class="section" id="visitanos">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Visítanos en Barrio Obrero o escríbenos ahora</h2>
+          <p>Pasa directamente por el local frente a Plaza los Mangos o confirma disponibilidad primero por WhatsApp.</p>
+        </div>
+
+        <div class="visit-grid">
+          <div data-reveal>
+            <dl class="store-facts">
+              <div class="store-fact-row">
+                <dt>Dirección</dt>
+                <dd>San Cristóbal, Barrio Obrero, entre carreras 21 y 22</dd>
+              </div>
+              <div class="store-fact-row">
+                <dt>Referencia</dt>
+                <dd>Plaza los Mangos</dd>
+              </div>
+              <div class="store-fact-row">
+                <dt>Horario</dt>
+                <dd>Todos los días, 10:00 a.m. a 11:00 p.m.</dd>
+              </div>
+              <div class="store-fact-row">
+                <dt>WhatsApp</dt>
+                <dd>0422-750-4362</dd>
+              </div>
+            </dl>
+
+            <div class="visit-cta-primary">
+              <a class="btn-primary" id="main-wa-cta" href="https://wa.me/584227504362" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                <span>Escribir por WhatsApp</span>
+              </a>
+            </div>
+
+            <div class="visit-cta-secondary">
+              <a class="btn-secondary" id="maps-cta" href="https://www.google.com/maps/search/?api=1&query=Plaza+los+Mangos+Barrio+Obrero+San+Cristobal+Tachira" target="_blank" rel="noopener noreferrer">
+                Ver en Google Maps
+              </a>
+              <span id="social-slot-instagram"></span>
+              <span id="social-slot-tiktok"></span>
+            </div>
+          </div>
+
+          <div class="map-frame" data-reveal>
+            <svg viewBox="0 0 560 360" role="img" aria-labelledby="map-svg-title">
+              <title id="map-svg-title">Mapa de ubicación de Ari's Jara Shop en Barrio Obrero entre carreras 21 y 22 frente a Plaza los Mangos</title>
+              <rect width="560" height="360" rx="16" fill="#FAF8FC"/>
+              <!-- Urban blocks -->
+              <rect x="30" y="34" width="120" height="110" rx="12" fill="#EEF7FC"/>
+              <rect x="200" y="34" width="150" height="110" rx="12" fill="#EBF8F8"/>
+              <rect x="400" y="34" width="130" height="110" rx="12" fill="#F5EFFA"/>
+              <rect x="30" y="200" width="120" height="126" rx="12" fill="#FDF0F6"/>
+              <!-- Plaza los Mangos -->
+              <rect x="200" y="200" width="150" height="126" rx="16" fill="#DDF3E4" stroke="#8FD5D5" stroke-width="2"/>
+              <circle cx="240" cy="246" r="18" fill="#8FD5D5"/>
+              <circle cx="295" cy="240" r="22" fill="#7AC6BA"/>
+              <circle cx="272" cy="278" r="16" fill="#8FD5D5"/>
+              <rect x="400" y="200" width="130" height="126" rx="12" fill="#FCF9E8"/>
+
+              <!-- Streets -->
+              <line x1="175" y1="0" x2="175" y2="360" stroke="#FFFFFF" stroke-width="22"/>
+              <line x1="375" y1="0" x2="375" y2="360" stroke="#FFFFFF" stroke-width="22"/>
+              <line x1="0" y1="172" x2="560" y2="172" stroke="#FFFFFF" stroke-width="24"/>
+
+              <line x1="175" y1="0" x2="175" y2="360" stroke="#DFC8EB" stroke-width="1.5" stroke-dasharray="6 6"/>
+              <line x1="375" y1="0" x2="375" y2="360" stroke="#DFC8EB" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+              <!-- Street Labels -->
+              <text x="175" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#4F5A6E">Carrera 21</text>
+              <text x="375" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#4F5A6E">Carrera 22</text>
+              <text x="275" y="314" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#222A38">Plaza los Mangos</text>
+              <text x="88" y="94" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#4F5A6E">Barrio Obrero</text>
+
+              <!-- Store Pin between Carrera 21 and 22 -->
+              <g transform="translate(275, 118)">
+                <ellipse cx="0" cy="40" rx="26" ry="7" fill="rgba(34, 42, 56, 0.14)"/>
+                <path d="M0,38 C-16,18 -24,6 -24,-8 A24,24 0 1,1 24,-8 C24,6 16,18 0,38 Z" fill="#A8336F"/>
+                <circle cx="0" cy="-8" r="10" fill="#FFFFFF"/>
+                <rect x="-66" y="-56" width="132" height="28" rx="14" fill="#222A38"/>
+                <text x="0" y="-38" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#F4C7DA">Ari's Jara Shop</text>
+              </g>
+            </svg>
+            <p class="map-caption">Entre carreras 21 y 22 de Barrio Obrero, justo frente a Plaza los Mangos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-rainbow" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="container footer-inner">
+      <div>
+        <a href="#inicio" class="brand" translate="no">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+          <span>Ari's&nbsp;Jara&nbsp;Shop</span>
+        </a>
+        <p>Juguetes, ropa, accesorios y más variedades en San Cristóbal, Barrio Obrero, entre carreras 21 y 22. Referencia: Plaza los Mangos.</p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Secciones</h3>
+        <ul class="footer-links">
+          <li><a href="#categorias">Categorías</a></li>
+          <li><a href="#destacados">Destacados</a></li>
+          <li><a href="#nosotros">Sobre nosotros</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+          <li><a href="#pagos">Métodos de pago</a></li>
+          <li><a href="#visitanos">Cómo llegar</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Atención directa</h3>
+        <p>Abiertos todos los días de 10:00 a.m. a 11:00 p.m.</p>
+        <p><a id="footer-wa-link" href="https://wa.me/584227504362" target="_blank" rel="noopener noreferrer">WhatsApp: 0422-750-4362</a></p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span translate="no">Ari's&nbsp;Jara&nbsp;Shop</span> · Barrio Obrero, San Cristóbal.
+    </div>
+  </footer>
+
+  <!-- Slide-over Wishlist Drawer -->
+  <div class="drawer-backdrop" id="wishlist-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="drawer-title">Mi lista para consultar</h2>
+        <button type="button" class="btn-close" id="close-drawer-btn" aria-label="Cerrar mi lista">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body" id="drawer-body"></div>
+
+      <div class="drawer-foot" id="drawer-foot" hidden>
+        <a href="https://wa.me/584227504362" class="btn-primary" id="drawer-wa-send" target="_blank" rel="noopener noreferrer">Enviar mi lista por WhatsApp</a>
+        <div class="drawer-foot-row">
+          <button type="button" class="btn-secondary" id="copy-list-btn">Copiar lista</button>
+          <button type="button" class="btn-secondary" id="clear-list-btn">Vaciar lista</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast Region -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div class="toast" id="app-toast" role="status">
+      <span id="toast-message"></span>
+      <button type="button" class="toast-undo" id="toast-undo-btn" hidden>Deshacer</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =========================================================================
+         CONFIGURACIÓN EDITABLE DE ARI'S JARA SHOP
+         - Para activar Instagram o TikTok luego, pega el enlace completo dentro de ""
+         - Para usar fotos reales, crea una carpeta "img/" al lado de index.html
+           con estos nombres:
+           Hero: img/hero.jpg
+           Categorías: img/cat-juguetes.jpg, img/cat-ropa.jpg,
+                       img/cat-accesorios.jpg, img/cat-variedades.jpg
+           Destacados: img/prod-1.jpg a img/prod-6.jpg
+           Si una imagen no existe, la función renderMedia() mantiene el SVG.
+         ========================================================================= */
+      const CONFIG = {
+        storeName: "Ari's Jara Shop",
+        whatsappPhone: "584227504362",
+        whatsappDisplay: "0422-750-4362",
+        address: "San Cristóbal, Barrio Obrero, entre carreras 21 y 22",
+        landmark: "Plaza los Mangos",
+        hours: "Todos los días de 10:00 a.m. a 11:00 p.m.",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Plaza+los+Mangos+Barrio+Obrero+San+Cristobal+Tachira",
+        socials: {
+          instagram: "",
+          tiktok: ""
+        },
+        images: {
+          hero: "img/hero.jpg",
+          categories: {
+            juguetes: "img/cat-juguetes.jpg",
+            ropa: "img/cat-ropa.jpg",
+            accesorios: "img/cat-accesorios.jpg",
+            variedades: "img/cat-variedades.jpg"
+          },
+          products: {
+            "prod-1": "img/prod-1.jpg",
+            "prod-2": "img/prod-2.jpg",
+            "prod-3": "img/prod-3.jpg",
+            "prod-4": "img/prod-4.jpg",
+            "prod-5": "img/prod-5.jpg",
+            "prod-6": "img/prod-6.jpg"
+          }
+        }
+      };
+
+      /* =========================================================================
+         ILUSTRACIONES SVG PERSONALIZADAS (RESPALDO CUANDO NO HAY FOTO REAL)
+         ========================================================================= */
+      const SVGS = {
+        hero: `
+          <svg viewBox="0 0 960 420" role="img" aria-label="Ilustración pastel de la tienda Ari's Jara Shop con toldo de rayas, juguetes, ropa, accesorios y regalos">
+            <rect width="960" height="420" fill="#FAF8FC"/>
+            <!-- Soft pastel awning scallops -->
+            <g>
+              <path d="M0,0 H192 V56 A48,36 0 0,1 96,56 A48,36 0 0,1 0,56 Z" fill="#F4C7DA"/>
+              <path d="M192,0 H384 V56 A48,36 0 0,1 288,56 A48,36 0 0,1 192,56 Z" fill="#DFC8EB"/>
+              <path d="M384,0 H576 V56 A48,36 0 0,1 480,56 A48,36 0 0,1 384,56 Z" fill="#B9E0F2"/>
+              <path d="M576,0 H768 V56 A48,36 0 0,1 672,56 A48,36 0 0,1 576,56 Z" fill="#8FD5D5"/>
+              <path d="M768,0 H960 V56 A48,36 0 0,1 864,56 A48,36 0 0,1 768,56 Z" fill="#F4ECC1"/>
+            </g>
+            <!-- Soft clouds -->
+            <path d="M-20,390 C40,330 130,335 180,375 C240,325 350,328 415,372 C480,320 595,325 660,375 C730,330 845,332 980,385 L980,420 L-20,420 Z" fill="#EEF7FC"/>
+
+            <!-- Shelf 1: Toys (Left) -->
+            <g transform="translate(115, 145)">
+              <rect x="0" y="175" width="180" height="14" rx="7" fill="#DFC8EB"/>
+              <!-- Teddy / Bear silhouette -->
+              <circle cx="52" cy="112" r="14" fill="#F4C7DA"/>
+              <circle cx="98" cy="112" r="14" fill="#F4C7DA"/>
+              <circle cx="75" cy="128" r="28" fill="#D977A8"/>
+              <circle cx="75" cy="134" r="11" fill="#F4ECC1"/>
+              <circle cx="65" cy="122" r="3" fill="#222A38"/>
+              <circle cx="85" cy="122" r="3" fill="#222A38"/>
+              <circle cx="75" cy="131" r="3.5" fill="#222A38"/>
+              <ellipse cx="75" cy="164" rx="24" ry="15" fill="#D977A8"/>
+              <!-- Toy blocks -->
+              <rect x="115" y="139" width="36" height="36" rx="8" fill="#8FD5D5"/>
+              <rect x="133" y="103" width="34" height="34" rx="8" fill="#F4ECC1"/>
+              <circle cx="150" cy="120" r="7" fill="#D977A8"/>
+            </g>
+
+            <!-- Centerpiece: Pastel Apparel Rack -->
+            <g transform="translate(360, 128)">
+              <line x1="20" y1="22" x2="220" y2="22" stroke="#222A38" stroke-width="5" stroke-linecap="round"/>
+              <line x1="36" y1="22" x2="22" y2="215" stroke="#222A38" stroke-width="5" stroke-linecap="round"/>
+              <line x1="204" y1="22" x2="218" y2="215" stroke="#222A38" stroke-width="5" stroke-linecap="round"/>
+              <line x1="14" y1="215" x2="226" y2="215" stroke="#B9E0F2" stroke-width="10" stroke-linecap="round"/>
+              <!-- Shirt 1 -->
+              <g transform="translate(46, 36)">
+                <path d="M22,0 Q34,-12 46,0" fill="none" stroke="#222A38" stroke-width="2.5"/>
+                <path d="M10,16 L34,6 L58,16 L72,44 L54,52 L50,38 L50,126 L18,126 L18,38 L14,52 L-4,44 Z" fill="#F4C7DA" stroke="#D977A8" stroke-width="2"/>
+                <path d="M34,42 L41,56 L27,56 Z" fill="#FFFFFF" opacity="0.65"/>
+              </g>
+              <!-- Dress / Top 2 -->
+              <g transform="translate(126, 36)">
+                <path d="M24,0 Q36,-12 48,0" fill="none" stroke="#222A38" stroke-width="2.5"/>
+                <path d="M16,14 L36,6 L56,14 L68,46 L52,50 L58,132 L14,132 L20,50 L4,46 Z" fill="#8FD5D5" stroke="#222A38" stroke-opacity="0.18" stroke-width="2"/>
+              </g>
+            </g>
+
+            <!-- Right: Accessories & Gift Varieties -->
+            <g transform="translate(650, 145)">
+              <rect x="0" y="175" width="190" height="14" rx="7" fill="#F4C7DA"/>
+              <!-- Handbag -->
+              <path d="M38,118 C38,94 74,94 74,118" fill="none" stroke="#A8336F" stroke-width="5" stroke-linecap="round"/>
+              <rect x="20" y="116" width="72" height="59" rx="14" fill="#DFC8EB" stroke="#222A38" stroke-opacity="0.16" stroke-width="2"/>
+              <path d="M20,136 Q56,152 92,136" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+              <circle cx="56" cy="144" r="5" fill="#A8336F"/>
+              <!-- Gift Box -->
+              <rect x="112" y="112" width="62" height="63" rx="10" fill="#F4ECC1" stroke="#222A38" stroke-opacity="0.14" stroke-width="2"/>
+              <rect x="108" y="102" width="70" height="16" rx="6" fill="#B9E0F2"/>
+              <rect x="137" y="102" width="12" height="73" fill="#D977A8"/>
+              <path d="M143,102 C125,84 114,96 136,102 C164,96 155,84 143,102 Z" fill="#D977A8"/>
+            </g>
+          </svg>
+        `,
+        juguetes: `
+          <svg viewBox="0 0 480 300" role="img" aria-label="Ilustración de departamento de juguetes en tonos menta y pastel">
+            <rect width="480" height="300" fill="#EBF8F8"/>
+            <circle cx="380" cy="70" r="65" fill="#B9E0F2" opacity="0.55"/>
+            <circle cx="110" cy="240" r="75" fill="#F4ECC1" opacity="0.65"/>
+            <g transform="translate(80, 68)">
+              <!-- Stacking blocks -->
+              <rect x="18" y="114" width="74" height="74" rx="14" fill="#8FD5D5" stroke="#222A38" stroke-opacity="0.15" stroke-width="2"/>
+              <text x="55" y="162" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="30" font-weight="700" fill="#222A38">A</text>
+              <rect x="100" y="114" width="74" height="74" rx="14" fill="#F4C7DA" stroke="#222A38" stroke-opacity="0.15" stroke-width="2"/>
+              <text x="137" y="162" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="30" font-weight="700" fill="#222A38">J</text>
+              <rect x="59" y="34" width="74" height="74" rx="14" fill="#F4ECC1" stroke="#222A38" stroke-opacity="0.15" stroke-width="2"/>
+              <polygon points="96,52 103,67 119,69 107,80 110,96 96,88 82,96 85,80 73,69 89,67" fill="#D977A8"/>
+              <!-- Plush bear -->
+              <g transform="translate(210, 42)">
+                <circle cx="30" cy="28" r="14" fill="#DFC8EB"/>
+                <circle cx="80" cy="28" r="14" fill="#DFC8EB"/>
+                <circle cx="55" cy="48" r="32" fill="#D977A8"/>
+                <ellipse cx="55" cy="56" rx="14" ry="11" fill="#FDF0F6"/>
+                <circle cx="44" cy="42" r="3.5" fill="#222A38"/>
+                <circle cx="66" cy="42" r="3.5" fill="#222A38"/>
+                <circle cx="55" cy="52" r="4" fill="#222A38"/>
+                <ellipse cx="55" cy="112" rx="34" ry="34" fill="#D977A8"/>
+                <ellipse cx="55" cy="114" rx="18" ry="20" fill="#FDF0F6"/>
+              </g>
+            </g>
+          </svg>
+        `,
+        ropa: `
+          <svg viewBox="0 0 480 300" role="img" aria-label="Ilustración de departamento de ropa en tonos rosa pastel">
+            <rect width="480" height="300" fill="#FDF0F6"/>
+            <circle cx="95" cy="70" r="62" fill="#DFC8EB" opacity="0.5"/>
+            <circle cx="395" cy="235" r="78" fill="#B9E0F2" opacity="0.5"/>
+            <g transform="translate(108, 42)">
+              <path d="M72,26 Q86,8 100,26" fill="none" stroke="#222A38" stroke-width="3" stroke-linecap="round"/>
+              <path d="M38,44 L86,28 L134,44 L154,84 L126,96 L118,74 L118,196 L54,196 L54,74 L46,96 L18,84 Z" fill="#F4C7DA" stroke="#A8336F" stroke-width="2.5"/>
+              <circle cx="86" cy="108" r="16" fill="#FFFFFF" opacity="0.72"/>
+              <g transform="translate(152, 20)">
+                <path d="M52,18 Q64,2 76,18" fill="none" stroke="#222A38" stroke-width="3" stroke-linecap="round"/>
+                <path d="M24,36 L64,22 L104,36 L116,74 L94,82 L104,194 L24,194 L34,82 L12,74 Z" fill="#8FD5D5" stroke="#222A38" stroke-opacity="0.2" stroke-width="2"/>
+                <rect x="31" y="96" width="66" height="10" rx="5" fill="#F4ECC1"/>
+              </g>
+            </g>
+          </svg>
+        `,
+        accesorios: `
+          <svg viewBox="0 0 480 300" role="img" aria-label="Ilustración de departamento de accesorios en tonos lila pastel">
+            <rect width="480" height="300" fill="#F5EFFA"/>
+            <circle cx="385" cy="78" r="68" fill="#F4C7DA" opacity="0.55"/>
+            <circle cx="95" cy="228" r="64" fill="#8FD5D5" opacity="0.45"/>
+            <g transform="translate(88, 56)">
+              <!-- Pastel Bag -->
+              <path d="M54,72 C54,32 106,32 106,72" fill="none" stroke="#A8336F" stroke-width="6" stroke-linecap="round"/>
+              <rect x="26" y="70" width="108" height="94" rx="20" fill="#DFC8EB" stroke="#222A38" stroke-opacity="0.18" stroke-width="2.5"/>
+              <path d="M26,104 Q80,130 134,104" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+              <circle cx="80" cy="116" r="7" fill="#A8336F"/>
+              <!-- Bow Hairclip & Sunglasses -->
+              <g transform="translate(178, 36)">
+                <path d="M48,38 C16,12 10,64 48,38 C86,12 92,64 48,38 Z" fill="#F4C7DA" stroke="#A8336F" stroke-width="2.5"/>
+                <circle cx="48" cy="38" r="8" fill="#A8336F"/>
+                <g transform="translate(-8, 86)">
+                  <rect x="0" y="0" width="46" height="32" rx="14" fill="#222A38"/>
+                  <rect x="66" y="0" width="46" height="32" rx="14" fill="#222A38"/>
+                  <line x1="46" y1="12" x2="66" y2="12" stroke="#222A38" stroke-width="5"/>
+                  <rect x="7" y="6" width="32" height="20" rx="10" fill="#B9E0F2" opacity="0.85"/>
+                  <rect x="73" y="6" width="32" height="20" rx="10" fill="#B9E0F2" opacity="0.85"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        `,
+        variedades: `
+          <svg viewBox="0 0 480 300" role="img" aria-label="Ilustración de más variedades y detalles para regalo en tonos crema y cielo">
+            <rect width="480" height="300" fill="#FCF9E8"/>
+            <circle cx="90" cy="70" r="65" fill="#F4C7DA" opacity="0.5"/>
+            <circle cx="395" cy="235" r="70" fill="#B9E0F2" opacity="0.5"/>
+            <g transform="translate(92, 54)">
+              <!-- Gift Box -->
+              <rect x="16" y="76" width="110" height="104" rx="14" fill="#B9E0F2" stroke="#222A38" stroke-opacity="0.16" stroke-width="2"/>
+              <rect x="10" y="58" width="122" height="24" rx="8" fill="#8FD5D5"/>
+              <rect x="61" y="58" width="20" height="122" fill="#D977A8"/>
+              <path d="M71,58 C44,32 32,48 64,58 C108,48 96,32 71,58 Z" fill="#D977A8"/>
+              <!-- Notebook & Stationery -->
+              <g transform="translate(166, 26)">
+                <rect x="10" y="18" width="96" height="134" rx="14" fill="#F4C7DA" stroke="#A8336F" stroke-width="2.5"/>
+                <rect x="28" y="42" width="60" height="26" rx="8" fill="#FFFFFF"/>
+                <circle cx="58" cy="105" r="14" fill="#F4ECC1"/>
+                <rect x="122" y="34" width="18" height="110" rx="9" fill="#DFC8EB" stroke="#222A38" stroke-opacity="0.16" stroke-width="2"/>
+                <polygon points="122,138 140,138 131,156" fill="#222A38"/>
+              </g>
+            </g>
+          </svg>
+        `,
+        prod1: `
+          <svg viewBox="0 0 480 300" role="img" aria-label="Set de bloques suaves y peluche en colores pastel">
+            <rect width="480" height="300" fill="#EBF8F8"/>
+            <circle cx="240" cy="150" r="110" fill="#FFFFFF" opacity="0.72"/>
+            <rect x="105" y="135" width="72" height="72" rx="14" fill="#8FD5D5"/>
+            <rect x="188" y="135" width="72" height="72" rx="14" fill="#F4ECC1"/>
+            <rect x="146" y="64" width="72" height="72" rx="14" fill="#F4C7DA"/>
+            <circle cx="320" cy="120" r="32" fill="#DFC8EB"/>
+            <circle cx="298" cy="96" r="12" fill="#DFC8EB"/>
+            <circle cx="342" cy="96" r="12" fill="#DFC8EB"/>
+            <ellipse cx="320" cy="176" rx="34" ry="34" fill="#D977A8"/>
+          </svg>
+        `,
+        prod2: `
+          <svg viewBox="0 0 400 300" role="img" aria-label="Conjuntos y camisas frescas en tonos pastel">
+            <rect width="400" height="300" fill="#FDF0F6"/>
+            <circle cx="200" cy="150" r="102" fill="#FFFFFF" opacity="0.78"/>
+            <path d="M134,88 L200,64 L266,88 L286,128 L254,142 L246,118 L246,232 L154,232 L154,118 L146,142 L114,128 Z" fill="#F4C7DA" stroke="#A8336F" stroke-width="2.5"/>
+            <rect x="172" y="128" width="56" height="12" rx="6" fill="#FFFFFF"/>
+            <rect x="182" y="150" width="36" height="10" rx="5" fill="#B9E0F2"/>
+          </svg>
+        `,
+        prod3: `
+          <svg viewBox="0 0 400 250" role="img" aria-label="Bolso compacto y lazos de colores suaves">
+            <rect width="400" height="250" fill="#F5EFFA"/>
+            <circle cx="200" cy="125" r="88" fill="#FFFFFF" opacity="0.75"/>
+            <path d="M168,86 C168,50 232,50 232,86" fill="none" stroke="#A8336F" stroke-width="6"/>
+            <rect x="142" y="84" width="116" height="92" rx="18" fill="#DFC8EB" stroke="#222A38" stroke-opacity="0.16" stroke-width="2"/>
+            <circle cx="200" cy="132" r="8" fill="#A8336F"/>
+          </svg>
+        `,
+        prod4: `
+          <svg viewBox="0 0 400 250" role="img" aria-label="Cajas de regalo y papelería bonita">
+            <rect width="400" height="250" fill="#FCF9E8"/>
+            <circle cx="200" cy="125" r="88" fill="#FFFFFF" opacity="0.78"/>
+            <rect x="144" y="88" width="112" height="96" rx="14" fill="#B9E0F2"/>
+            <rect x="136" y="72" width="128" height="22" rx="7" fill="#8FD5D5"/>
+            <rect x="190" y="72" width="20" height="112" fill="#D977A8"/>
+          </svg>
+        `,
+        prod5: `
+          <svg viewBox="0 0 400 250" role="img" aria-label="Juegos didácticos y rompecabezas de colores">
+            <rect width="400" height="250" fill="#EEF7FC"/>
+            <circle cx="200" cy="125" r="88" fill="#FFFFFF" opacity="0.78"/>
+            <circle cx="164" cy="126" r="34" fill="#F4C7DA"/>
+            <rect x="206" y="92" width="66" height="66" rx="14" fill="#8FD5D5"/>
+            <polygon points="200,54 226,96 174,96" fill="#F4ECC1"/>
+          </svg>
+        `,
+        prod6: `
+          <svg viewBox="0 0 480 260" role="img" aria-label="Detalles de moda casual, gorras y lentes pastel">
+            <rect width="480" height="260" fill="#FDF0F6"/>
+            <circle cx="160" cy="130" r="86" fill="#FFFFFF" opacity="0.75"/>
+            <circle cx="320" cy="130" r="86" fill="#FFFFFF" opacity="0.75"/>
+            <path d="M98,144 C98,94 186,94 198,144 L230,152 C230,164 198,166 144,164 L98,164 Z" fill="#B9E0F2" stroke="#222A38" stroke-opacity="0.16" stroke-width="2"/>
+            <rect x="256" y="108" width="50" height="36" rx="16" fill="#222A38"/>
+            <rect x="328" y="108" width="50" height="36" rx="16" fill="#222A38"/>
+            <line x1="306" y1="122" x2="328" y2="122" stroke="#222A38" stroke-width="5"/>
+            <rect x="263" y="114" width="36" height="24" rx="12" fill="#F4C7DA"/>
+            <rect x="335" y="114" width="36" height="24" rx="12" fill="#F4C7DA"/>
+          </svg>
+        `
+      };
+
+      /* =========================================================================
+         DATOS DEL CATÁLOGO
+         ========================================================================= */
+      const CATEGORIES = {
+        juguetes: {
+          title: "Juguetes para imaginar y compartir",
+          description: "Opciones didácticas, peluches suaves, muñecos y juegos para sorprender en cumpleaños o tardes en familia.",
+          svg: SVGS.juguetes,
+          alt: "Bloques pastel y peluche del departamento de juguetes",
+          items: [
+            { id: "jug-1", name: "Peluches suaves en colores pastel", desc: "Ideales para regalar en cumpleaños o decorar habitaciones.", category: "Juguetes" },
+            { id: "jug-2", name: "Juegos didácticos y de construcción", desc: "Bloques, encajes y rompecabezas para estimular la creatividad.", category: "Juguetes" },
+            { id: "jug-3", name: "Carritos, muñecas y sets de juego", desc: "Variedad lista para distintas edades y presupuestos.", category: "Juguetes" }
+          ]
+        },
+        ropa: {
+          title: "Ropa cómoda para lucir cada día",
+          description: "Prendas frescas, conjuntos casuales y opciones combinables pensadas para sentirte bien en el clima de San Cristóbal.",
+          svg: SVGS.ropa,
+          alt: "Prendas en colores pastel del departamento de ropa",
+          items: [
+            { id: "rop-1", name: "Camisas y franelas casuales", desc: "Tonos suaves y cortes cómodos para uso diario.", category: "Ropa" },
+            { id: "rop-2", name: "Conjuntos frescos y juveniles", desc: "Combinaciones listas para salir sin complicarte.", category: "Ropa" },
+            { id: "rop-3", name: "Prendas infantiles y detalles de temporada", desc: "Tallas variadas y telas ligeras para toda ocasión.", category: "Ropa" }
+          ]
+        },
+        accesorios: {
+          title: "Accesorios que completan tu estilo",
+          description: "Carteras compactas, lazos, bisutería delicada, lentes y detalles que transforman cualquier atuendo.",
+          svg: SVGS.accesorios,
+          alt: "Bolso, lazo y lentes del departamento de accesorios",
+          items: [
+            { id: "acc-1", name: "Bolsos bandolera y mini carteras", desc: "Prácticos para llevar celular, llaves y esenciales.", category: "Accesorios" },
+            { id: "acc-2", name: "Lazos, pinzas y cintillos", desc: "Diseños delicados en tonos rosa, lila, cielo y crema.", category: "Accesorios" },
+            { id: "acc-3", name: "Bisutería, lentes y gorras", desc: "Complementos versátiles para regalar o combinar hoy.", category: "Accesorios" }
+          ]
+        },
+        variedades: {
+          title: "Más variedades para cada ocasión",
+          description: "Detalles de regalo, papelería creativa, organizadores y artículos útiles que siempre sacan de apuros.",
+          svg: SVGS.variedades,
+          alt: "Caja de regalo y papelería del departamento de variedades",
+          items: [
+            { id: "var-1", name: "Cajas de regalo y envolturas", desc: "Presentaciones listas para sorprender al instante.", category: "Más variedades" },
+            { id: "var-2", name: "Libretas y papelería bonita", desc: "Cuadernos, bolígrafos y detalles para escritorio o estudio.", category: "Más variedades" },
+            { id: "var-3", name: "Organizadores y detalles para el hogar", desc: "Artículos prácticos para ordenar tu espacio con color.", category: "Más variedades" }
+          ]
+        }
+      };
+
+      const FEATURED = [
+        {
+          id: "prod-1",
+          name: "Set creativo de bloques y peluches suaves",
+          note: "Combina juego libre y textura acogedora para regalar sin fallar.",
+          category: "Juguetes",
+          wash: "mint",
+          svg: SVGS.prod1,
+          width: 480,
+          height: 300
+        },
+        {
+          id: "prod-2",
+          name: "Conjuntos frescos en tonos pastel y algodón suave",
+          note: "Prendas ligeras pensadas para combinar fácil cualquier día.",
+          category: "Ropa",
+          wash: "pink",
+          svg: SVGS.prod2,
+          width: 400,
+          height: 300
+        },
+        {
+          id: "prod-3",
+          name: "Bolsos compactos, lazos y detalles para combinar",
+          note: "El toque práctico y femenino que completa cualquier salida.",
+          category: "Accesorios",
+          wash: "lilac",
+          svg: SVGS.prod3,
+          width: 400,
+          height: 250
+        },
+        {
+          id: "prod-4",
+          name: "Kits de papelería bonita y artículos para regalo",
+          note: "Cuadernos, lazos de empaque y detalles listos para entregar.",
+          category: "Más variedades",
+          wash: "butter",
+          svg: SVGS.prod4,
+          width: 400,
+          height: 250
+        },
+        {
+          id: "prod-5",
+          name: "Juegos didácticos para tardes en familia",
+          note: "Opciones entretenidas para compartir en casa y aprender jugando.",
+          category: "Juguetes",
+          wash: "sky",
+          svg: SVGS.prod5,
+          width: 400,
+          height: 250
+        },
+        {
+          id: "prod-6",
+          name: "Gorras, lentes y bisutería casual del día a día",
+          note: "Complementos ligeros para llevar todos los días en Barrio Obrero.",
+          category: "Accesorios y Ropa",
+          wash: "pink",
+          svg: SVGS.prod6,
+          width: 480,
+          height: 260
+        }
+      ];
+
+      /* =========================================================================
+         SISTEMA IF/ELSE DE IMÁGENES CON RESPALDO SVG
+         ========================================================================= */
+      function renderMedia(container, imageSrc, altText, svgMarkup, options = {}) {
+        if (!container) return;
+        const width = options.width || 480;
+        const height = options.height || 300;
+        const priority = Boolean(options.priority);
+
+        // Mostramos primero la ilustración SVG para evitar parpadeos vacíos
+        container.innerHTML = svgMarkup;
+
+        if (typeof imageSrc === "string" && imageSrc.trim() !== "") {
+          const probe = new Image();
+          probe.onload = () => {
+            if (probe.complete && probe.naturalWidth > 0) {
+              const img = document.createElement("img");
+              img.src = imageSrc;
+              img.alt = altText;
+              img.width = width;
+              img.height = height;
+              img.decoding = "async";
+              img.loading = priority ? "eager" : "lazy";
+              if (priority && "fetchPriority" in img) {
+                img.fetchPriority = "high";
+              }
+              img.className = "media-img";
+              container.replaceChildren(img);
+              requestAnimationFrame(() => img.classList.add("is-loaded"));
+            }
+          };
+          probe.onerror = () => {
+            // Si la foto no existe aún, se mantiene la ilustración SVG
+          };
+          probe.src = imageSrc;
+        }
+      }
+
+      /* =========================================================================
+         UTILIDADES DE WHATSAPP, TOAST Y WISHLIST (localStorage)
+         ========================================================================= */
+      const STORAGE_KEY = "aris_jara_shop_wishlist_v1";
+      let wishlist = loadWishlist();
+      let lastClearedBackup = null;
+      let toastTimer = null;
+      let lastFocusedBeforeOverlay = null;
+
+      function loadWishlist() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveWishlist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(wishlist));
+        } catch {
+          // Ignorar si el navegador bloquea almacenamiento local
+        }
+      }
+
+      function buildWhatsAppUrl(message) {
+        const text = encodeURIComponent(message);
+        return `https://wa.me/${CONFIG.whatsappPhone}?text=${text}`;
+      }
+
+      function showToast(message, options = {}) {
+        const toast = document.getElementById("app-toast");
+        const msgEl = document.getElementById("toast-message");
+        const undoBtn = document.getElementById("toast-undo-btn");
+        if (!toast || !msgEl) return;
+
+        msgEl.textContent = message;
+        if (options.onUndo) {
+          undoBtn.hidden = false;
+          undoBtn.onclick = () => {
+            options.onUndo();
+            hideToast();
+          };
+        } else {
+          undoBtn.hidden = true;
+          undoBtn.onclick = null;
+        }
+
+        toast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(hideToast, options.duration || 4500);
+      }
+
+      function hideToast() {
+        const toast = document.getElementById("app-toast");
+        if (toast) toast.classList.remove("is-visible");
+      }
+
+      function isInWishlist(id) {
+        return wishlist.some((item) => item.id === id);
+      }
+
+      function toggleWishlistItem(item, triggerBtn) {
+        const exists = isInWishlist(item.id);
+        if (exists) {
+          wishlist = wishlist.filter((x) => x.id !== item.id);
+          showToast(`Quitado de tu lista: ${item.name}`);
+        } else {
+          wishlist.push({ id: item.id, name: item.name, category: item.category });
+          showToast(`Guardado en tu lista: ${item.name}`);
+          if (triggerBtn) {
+            triggerBtn.classList.remove("is-popping");
+            void triggerBtn.offsetWidth;
+            triggerBtn.classList.add("is-popping");
+          }
+        }
+        saveWishlist();
+        syncWishlistUI();
+      }
+
+      function syncWishlistUI() {
+        const countEl = document.getElementById("header-wishlist-count");
+        if (countEl) countEl.textContent = String(wishlist.length);
+
+        document.querySelectorAll("[data-wishlist-id]").forEach((btn) => {
+          const id = btn.getAttribute("data-wishlist-id");
+          const saved = isInWishlist(id);
+          btn.setAttribute("aria-pressed", saved ? "true" : "false");
+          btn.textContent = saved ? "En mi lista" : "Guardar en mi lista";
+        });
+
+        renderDrawerContents();
+      }
+
+      function renderDrawerContents() {
+        const body = document.getElementById("drawer-body");
+        const foot = document.getElementById("drawer-foot");
+        const sendLink = document.getElementById("drawer-wa-send");
+        if (!body || !foot || !sendLink) return;
+
+        if (wishlist.length === 0) {
+          foot.hidden = true;
+          body.innerHTML = `
+            <div class="drawer-empty">
+              <h3>Tu lista aún está vacía</h3>
+              <p>Guarda juguetes, prendas, accesorios o variedades mientras exploras para consultar disponibilidad rápido por WhatsApp.</p>
+              <a href="#categorias" class="btn-secondary" id="drawer-explore-link">Explorar departamentos</a>
+            </div>
+          `;
+          const exploreLink = document.getElementById("drawer-explore-link");
+          if (exploreLink) {
+            exploreLink.addEventListener("click", () => closeDrawer());
+          }
+          return;
+        }
+
+        foot.hidden = false;
+        const ul = document.createElement("ul");
+        ul.className = "drawer-list";
+        wishlist.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "drawer-item";
+          li.innerHTML = `
+            <div>
+              <div class="drawer-item-title"></div>
+              <p class="drawer-item-cat"></p>
+            </div>
+            <button type="button" class="btn-remove" aria-label="Quitar ${item.name} de mi lista">Quitar</button>
+          `;
+          li.querySelector(".drawer-item-title").textContent = item.name;
+          li.querySelector(".drawer-item-cat").textContent = item.category;
+          li.querySelector(".btn-remove").addEventListener("click", () => {
+            wishlist = wishlist.filter((x) => x.id !== item.id);
+            saveWishlist();
+            syncWishlistUI();
+          });
+          ul.appendChild(li);
+        });
+        body.replaceChildren(ul);
+
+        const listLines = wishlist.map((item, i) => `${i + 1}. ${item.name} (${item.category})`).join("\n");
+        const waText = `Hola ${CONFIG.storeName}, quisiera consultar disponibilidad de esta lista:\n${listLines}`;
+        sendLink.href = buildWhatsAppUrl(waText);
+      }
+
+      /* =========================================================================
+         RENDERIZADO DE SECCIONES INTERACTIVAS
+         ========================================================================= */
+      function initHero() {
+        const heroMedia = document.getElementById("hero-media");
+        renderMedia(
+          heroMedia,
+          CONFIG.images.hero,
+          "Exhibición de juguetes, ropa, accesorios y regalos en Ari's Jara Shop",
+          SVGS.hero,
+          { width: 960, height: 420, priority: true }
+        );
+      }
+
+      function renderCategory(catKey, updateUrl = false) {
+        const data = CATEGORIES[catKey] || CATEGORIES.juguetes;
+        const stage = document.getElementById("panel-categoria");
+        const heading = document.getElementById("category-heading");
+        const desc = document.getElementById("category-desc");
+        const waLink = document.getElementById("category-wa-link");
+        const listEl = document.getElementById("category-items-list");
+        const mediaEl = document.getElementById("category-media");
+        const tabs = Array.from(document.querySelectorAll(".category-tab"));
+        const indicator = document.getElementById("tab-indicator");
+
+        const activeIndex = Math.max(0, tabs.findIndex((t) => t.getAttribute("data-cat") === catKey));
+        tabs.forEach((tab, idx) => {
+          const isSelected = idx === activeIndex;
+          tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+          tab.tabIndex = isSelected ? 0 : -1;
+        });
+
+        if (indicator) {
+          indicator.style.transform = `translateX(${activeIndex * 100}%)`;
+        }
+
+        if (stage) {
+          stage.setAttribute("data-theme", catKey);
+          stage.setAttribute("aria-labelledby", `tab-${catKey}`);
+        }
+        if (heading) heading.textContent = data.title;
+        if (desc) desc.textContent = data.description;
+        if (waLink) {
+          waLink.href = buildWhatsAppUrl(`Hola ${CONFIG.storeName}, me interesa ver opciones de ${catKey}.`);
+        }
+
+        renderMedia(
+          mediaEl,
+          CONFIG.images.categories[catKey],
+          data.alt,
+          data.svg,
+          { width: 480, height: 300 }
+        );
+
+        if (listEl) {
+          listEl.replaceChildren();
+          data.items.forEach((item) => {
+            const li = document.createElement("li");
+            li.className = "category-item";
+
+            const info = document.createElement("div");
+            info.className = "category-item-info";
+            const h3 = document.createElement("h3");
+            h3.textContent = item.name;
+            const p = document.createElement("p");
+            p.className = "category-item-desc";
+            p.textContent = item.desc;
+            info.append(h3, p);
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn-list-toggle";
+            btn.setAttribute("data-wishlist-id", item.id);
+            const saved = isInWishlist(item.id);
+            btn.setAttribute("aria-pressed", saved ? "true" : "false");
+            btn.textContent = saved ? "En mi lista" : "Guardar en mi lista";
+            btn.addEventListener("click", () => toggleWishlistItem(item, btn));
+
+            li.append(info, btn);
+            listEl.appendChild(li);
+          });
+        }
+
+        if (updateUrl && window.history && window.history.replaceState) {
+          const url = new URL(window.location.href);
+          url.searchParams.set("cat", catKey);
+          window.history.replaceState(null, "", url.toString());
+        }
+      }
+
+      function initCategories() {
+        const tabs = Array.from(document.querySelectorAll(".category-tab"));
+        const params = new URLSearchParams(window.location.search);
+        const initialCat = CATEGORIES[params.get("cat")] ? params.get("cat") : "juguetes";
+
+        tabs.forEach((tab, idx) => {
+          tab.addEventListener("click", () => {
+            renderCategory(tab.getAttribute("data-cat"), true);
+          });
+
+          tab.addEventListener("keydown", (e) => {
+            let nextIdx = idx;
+            if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+            else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+            else if (e.key === "Home") nextIdx = 0;
+            else if (e.key === "End") nextIdx = tabs.length - 1;
+            else return;
+
+            e.preventDefault();
+            tabs[nextIdx].focus();
+            renderCategory(tabs[nextIdx].getAttribute("data-cat"), true);
+          });
+        });
+
+        renderCategory(initialCat, false);
+      }
+
+      function initFeatured() {
+        const grid = document.getElementById("featured-grid");
+        if (!grid) return;
+
+        FEATURED.forEach((item) => {
+          const article = document.createElement("article");
+          article.className = "featured-item";
+          article.setAttribute("data-wash", item.wash);
+          article.setAttribute("data-reveal", "");
+
+          const mediaWrap = document.createElement("div");
+          mediaWrap.className = "featured-media";
+          const mediaSlot = document.createElement("div");
+          mediaSlot.className = "media-slot";
+          mediaWrap.appendChild(mediaSlot);
+
+          const body = document.createElement("div");
+          body.className = "featured-body";
+
+          const h3 = document.createElement("h3");
+          h3.textContent = item.name;
+
+          const note = document.createElement("p");
+          note.className = "featured-note";
+          note.textContent = item.note;
+
+          const actions = document.createElement("div");
+          actions.className = "featured-actions";
+
+          const saveBtn = document.createElement("button");
+          saveBtn.type = "button";
+          saveBtn.className = "btn-list-toggle";
+          saveBtn.setAttribute("data-wishlist-id", item.id);
+          const saved = isInWishlist(item.id);
+          saveBtn.setAttribute("aria-pressed", saved ? "true" : "false");
+          saveBtn.textContent = saved ? "En mi lista" : "Guardar en mi lista";
+          saveBtn.addEventListener("click", () => toggleWishlistItem(item, saveBtn));
+
+          const waLink = document.createElement("a");
+          waLink.className = "link-inline";
+          waLink.href = buildWhatsAppUrl(`Hola ${CONFIG.storeName}, quisiera consultar por: ${item.name}.`);
+          waLink.target = "_blank";
+          waLink.rel = "noopener noreferrer";
+          waLink.textContent = "Consultar por WhatsApp";
+
+          actions.append(saveBtn, waLink);
+          body.append(h3, note, actions);
+          article.append(mediaWrap, body);
+          grid.appendChild(article);
+
+          renderMedia(
+            mediaSlot,
+            CONFIG.images.products[item.id],
+            item.name,
+            item.svg,
+            { width: item.width, height: item.height }
+          );
+        });
+      }
+
+      /* =========================================================================
+         BOTONES DE REDES Y CONTACTO (CONFIGURABLES)
+         ========================================================================= */
+      function initContactsAndSocials() {
+        const mainWa = document.getElementById("main-wa-cta");
+        const footerWa = document.getElementById("footer-wa-link");
+        const mapsCta = document.getElementById("maps-cta");
+
+        const greeting = `Hola ${CONFIG.storeName}, quisiera consultar sobre sus productos.`;
+        if (mainWa) mainWa.href = buildWhatsAppUrl(greeting);
+        if (footerWa) footerWa.href = buildWhatsAppUrl(greeting);
+        if (mapsCta) mapsCta.href = CONFIG.mapsUrl;
+
+        const networks = [
+          { key: "instagram", label: "Instagram", slotId: "social-slot-instagram" },
+          { key: "tiktok", label: "TikTok", slotId: "social-slot-tiktok" }
+        ];
+
+        networks.forEach(({ key, label, slotId }) => {
+          const slot = document.getElementById(slotId);
+          if (!slot) return;
+          const url = CONFIG.socials[key];
+
+          if (typeof url === "string" && url.trim() !== "") {
+            const link = document.createElement("a");
+            link.className = "btn-secondary";
+            link.href = url.trim();
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = label;
+            slot.replaceWith(link);
+          } else {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn-secondary";
+            btn.textContent = label;
+            btn.addEventListener("click", () => {
+              showToast(`${label} estará disponible pronto. Mientras tanto escríbenos por WhatsApp al ${CONFIG.whatsappDisplay}.`);
+            });
+            slot.replaceWith(btn);
+          }
+        });
+      }
+
+      /* =========================================================================
+         DRAWER, MENÚ MÓVIL, PARALLAX Y REVELADO AL SCROLL
+         ========================================================================= */
+      function openDrawer() {
+        const drawer = document.getElementById("wishlist-drawer");
+        const closeBtn = document.getElementById("close-drawer-btn");
+        if (!drawer) return;
+        lastFocusedBeforeOverlay = document.activeElement;
+        document.body.classList.add("drawer-open");
+        drawer.hidden = false;
+        requestAnimationFrame(() => drawer.classList.add("is-open"));
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeDrawer() {
+        const drawer = document.getElementById("wishlist-drawer");
+        if (!drawer || drawer.hidden) return;
+        drawer.classList.remove("is-open");
+        document.body.classList.remove("drawer-open");
+        setTimeout(() => {
+          drawer.hidden = true;
+          if (lastFocusedBeforeOverlay && typeof lastFocusedBeforeOverlay.focus === "function") {
+            lastFocusedBeforeOverlay.focus();
+          }
+        }, 220);
+      }
+
+      function openMobileNav() {
+        const nav = document.getElementById("mobile-nav");
+        const toggle = document.getElementById("open-mobile-nav");
+        const closeBtn = document.getElementById("close-mobile-nav");
+        if (!nav || !toggle) return;
+        lastFocusedBeforeOverlay = toggle;
+        toggle.setAttribute("aria-expanded", "true");
+        nav.hidden = false;
+        requestAnimationFrame(() => nav.classList.add("is-open"));
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeMobileNav() {
+        const nav = document.getElementById("mobile-nav");
+        const toggle = document.getElementById("open-mobile-nav");
+        if (!nav || nav.hidden) return;
+        nav.classList.remove("is-open");
+        if (toggle) toggle.setAttribute("aria-expanded", "false");
+        setTimeout(() => {
+          nav.hidden = true;
+          if (lastFocusedBeforeOverlay && typeof lastFocusedBeforeOverlay.focus === "function") {
+            lastFocusedBeforeOverlay.focus();
+          }
+        }, 220);
+      }
+
+      function initOverlays() {
+        const openDrawerBtn = document.getElementById("open-drawer-btn");
+        const closeDrawerBtn = document.getElementById("close-drawer-btn");
+        const drawerBackdrop = document.getElementById("wishlist-drawer");
+        const copyBtn = document.getElementById("copy-list-btn");
+        const clearBtn = document.getElementById("clear-list-btn");
+
+        if (openDrawerBtn) openDrawerBtn.addEventListener("click", openDrawer);
+        if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", closeDrawer);
+        if (drawerBackdrop) {
+          drawerBackdrop.addEventListener("click", (e) => {
+            if (e.target === drawerBackdrop) closeDrawer();
+          });
+        }
+
+        if (copyBtn) {
+          copyBtn.addEventListener("click", async () => {
+            if (wishlist.length === 0) return;
+            const text = `Mi lista en ${CONFIG.storeName}:\n` + wishlist.map((item, i) => `${i + 1}. ${item.name} (${item.category})`).join("\n");
+            try {
+              await navigator.clipboard.writeText(text);
+              showToast("Lista copiada al portapapeles.");
+            } catch {
+              const area = document.createElement("textarea");
+              area.value = text;
+              area.setAttribute("readonly", "");
+              area.style.position = "fixed";
+              area.style.opacity = "0";
+              document.body.appendChild(area);
+              area.select();
+              document.execCommand("copy");
+              document.body.removeChild(area);
+              showToast("Lista copiada al portapapeles.");
+            }
+          });
+        }
+
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            if (wishlist.length === 0) return;
+            lastClearedBackup = wishlist.slice();
+            wishlist = [];
+            saveWishlist();
+            syncWishlistUI();
+            showToast("Se vació tu lista.", {
+              duration: 5000,
+              onUndo: () => {
+                if (lastClearedBackup) {
+                  wishlist = lastClearedBackup;
+                  lastClearedBackup = null;
+                  saveWishlist();
+                  syncWishlistUI();
+                }
+              }
+            });
+          });
+        }
+
+        const openNavBtn = document.getElementById("open-mobile-nav");
+        const closeNavBtn = document.getElementById("close-mobile-nav");
+        const mobileNav = document.getElementById("mobile-nav");
+        if (openNavBtn) openNavBtn.addEventListener("click", openMobileNav);
+        if (closeNavBtn) closeNavBtn.addEventListener("click", closeMobileNav);
+        if (mobileNav) {
+          mobileNav.addEventListener("click", (e) => {
+            if (e.target === mobileNav) closeMobileNav();
+          });
+        }
+        document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+          link.addEventListener("click", closeMobileNav);
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closeDrawer();
+            closeMobileNav();
+          }
+        });
+      }
+
+      function initScrollEffects() {
+        const header = document.getElementById("site-header");
+        const cloudBack = document.getElementById("cloud-back");
+        const cloudFront = document.getElementById("cloud-front");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let ticking = false;
+
+        function onScrollFrame() {
+          const y = window.scrollY || window.pageYOffset;
+          if (header) {
+            header.classList.toggle("is-scrolled", y > 24);
+          }
+          if (!reducedMotion && y < 700) {
+            if (cloudBack) cloudBack.style.transform = `translate3d(0, ${(y * 0.08).toFixed(1)}px, 0)`;
+            if (cloudFront) cloudFront.style.transform = `translate3d(0, ${(y * 0.035).toFixed(1)}px, 0)`;
+          }
+          ticking = false;
+        }
+
+        window.addEventListener("scroll", () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(onScrollFrame);
+          }
+        }, { passive: true });
+        onScrollFrame();
+
+        // Progressive scroll reveal
+        const revealEls = document.querySelectorAll("[data-reveal]");
+        if (reducedMotion || !("IntersectionObserver" in window)) {
+          revealEls.forEach((el) => el.classList.add("is-revealed"));
+          return;
+        }
+
+        document.documentElement.classList.add("js-ready");
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+
+        revealEls.forEach((el) => observer.observe(el));
+      }
+
+      function initFaqAccordion() {
+        document.querySelectorAll(".faq-trigger").forEach((trigger) => {
+          trigger.addEventListener("click", () => {
+            const item = trigger.closest(".faq-item");
+            const panelId = trigger.getAttribute("aria-controls");
+            const panel = panelId ? document.getElementById(panelId) : null;
+            const nextOpen = trigger.getAttribute("aria-expanded") !== "true";
+
+            trigger.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+            if (item) item.setAttribute("data-open", nextOpen ? "true" : "false");
+            if (panel) panel.setAttribute("aria-hidden", nextOpen ? "false" : "true");
+          });
+        });
+      }
+
+      /* Inicialización */
+      initHero();
+      initCategories();
+      initFeatured();
+      initFaqAccordion();
+      initContactsAndSocials();
+      initOverlays();
+      syncWishlistUI();
+      initScrollEffects();
+    })();
+  </script>
+</body>
+</html>
